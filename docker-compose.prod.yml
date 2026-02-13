@@ -1,0 +1,16 @@
+# ============================================
+# docker-compose.prod.yml - Produção
+# ============================================
+# Uso: docker compose -f docker-compose.prod.yml up -d --build
+# Acesse: http://localhost:80
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.prod
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

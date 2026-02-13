@@ -1,0 +1,20 @@
+# ============================================
+# docker-compose.yml - Desenvolvimento
+# ============================================
+# Uso: docker compose up
+# Acesse: http://localhost:4321
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "4321:4321"
+    volumes:
+      # Monta o código fonte (hot reload)
+      - .:/app
+      # Impede que o node_modules local sobrescreva o do container
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development

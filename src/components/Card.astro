@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href?: string;
+}
+
+const { title, description, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class="block rounded-xl border border-gray-800 bg-gray-900 p-6 hover:border-blue-500 transition-colors"
+>
+  <h3 class="text-lg font-semibold text-white mb-2">{title}</h3>
+  <p class="text-gray-400 text-sm">{description}</p>
+</Tag>

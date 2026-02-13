@@ -1,0 +1,46 @@
+---
+import { siteConfig } from '@/types/config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title;
+const pageDescription = description || siteConfig.description;
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="min-h-screen bg-gray-950 text-gray-100">
+    <header class="border-b border-gray-800">
+      <nav class="mx-auto max-w-5xl px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-white hover:text-blue-400 transition-colors">
+          {siteConfig.title}
+        </a>
+        <div class="flex gap-6">
+          <a href="/" class="text-gray-400 hover:text-white transition-colors">Home</a>
+          <a href="/sobre" class="text-gray-400 hover:text-white transition-colors">Sobre</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-800 mt-auto">
+      <div class="mx-auto max-w-5xl px-4 py-6 text-center text-gray-500 text-sm">
+        &copy; {new Date().getFullYear()} {siteConfig.title}
+      </div>
+    </footer>
+  </body>
+</html>
